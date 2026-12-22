@@ -1,0 +1,215 @@
+[
+  {
+    "updatedAt": "2026-12-22T16:08:57.833Z",
+    "createdAt": "2026-12-21T12:40:16.539Z",
+    "id": "jSORUFASxXzZBj1m",
+    "name": "01-classify-rule",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          -208,
+          -80
+        ],
+        "id": "7271e993-b0e2-4bed-9d21-40db7ea641e4",
+        "name": "When clicking ‘Execute workflow’"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "2b648f17-22e0-4a75-8179-e7c177e03df5",
+                "name": "message",
+                "value": "ผ้าขาด",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          16,
+          -80
+        ],
+        "id": "ccf509cc-3d3f-462a-8bff-53e20258aa37",
+        "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "fda7a76e-c96f-42c5-a740-5aa72b8e307e",
+                "leftValue": "={{ $json.message }}",
+                "rightValue": "ไม่ได้",
+                "operator": {
+                  "type": "string",
+                  "operation": "contains"
+                }
+              },
+              {
+                "id": "7b49aa77-8bc5-4eb7-b4de-e510eb9f549a",
+                "leftValue": "={{ $json.message }}",
+                "rightValue": "ขาด",
+                "operator": {
+                  "type": "string",
+                  "operation": "contains"
+                }
+              }
+            ],
+            "combinator": "or"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          208,
+          -80
+        ],
+        "id": "749f491d-17ee-43ba-934b-d8bcd6371e3a",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "0474f358-85a6-4bdf-98fa-a70f558f3b62",
+                "name": "category",
+                "value": "ร้องเรียน",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          352,
+          -288
+        ],
+        "id": "9c775dfe-e67d-494a-93b9-33de77069f36",
+        "name": "Edit Fields1"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "b1ab0335-ad5a-4831-9836-b772e3f80610",
+                "name": "catrgory",
+                "value": "อื่น ๆ",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          368,
+          48
+        ],
+        "id": "168069b9-10e8-4ad1-b61f-5a0c51d51b90",
+        "name": "Edit Fields2"
+      }
+    ],
+    "connections": {
+      "When clicking ‘Execute workflow’": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Edit Fields2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "268d0ac0-23de-41a4-9b0c-42f6a3f3506f",
+    "activeVersionId": null,
+    "versionCounter": 49,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-21T12:40:16.544Z",
+        "createdAt": "2026-12-21T12:40:16.544Z",
+        "role": "workflow:owner",
+        "workflowId": "jSORUFASxXzZBj1m",
+        "projectId": "SzfpzZLFcbgaohoU",
+        "project": {
+          "updatedAt": "2026-12-21T12:25:42.389Z",
+          "createdAt": "2026-12-21T12:18:10.877Z",
+          "id": "SzfpzZLFcbgaohoU",
+          "name": "my test <mytest01@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "c1023a5a-36f7-4a00-858d-70da05533ec0"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
